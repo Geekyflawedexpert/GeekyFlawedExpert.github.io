@@ -45,9 +45,56 @@ route.innerHTML = `
   </div>
   <div class="log"><p class="map-caption">Pick a stop on the map</p><div class="job-info" aria-live="polite"></div>
   <div class="map-controls"><button type="button" aria-label="Previous workplace">←</button><span></span><button type="button" aria-label="Next workplace">→</button></div></div>`;
+// Distances along the dotted SVG path, in map units.
+const trail = route.querySelector('#trail');
+const checkpoints = [0, 203, 486, 730];
+const avatar = document.createElement('span');
+avatar.className = 'walker';
+avatar.setAttribute('aria-hidden','true');
+avatar.innerHTML = `<svg viewBox="0 0 20 25" shape-rendering="crispEdges">
+  <ellipse cx="10" cy="23" rx="9" ry="2" fill="#0b1d27" opacity=".65"/>
+  <g class="sprite">
+    <g class="foot"><path fill="#121829" d="M5 18h5v6H4v-3h1z"/><path fill="#f9edce" d="M5 21h4v2H5z"/></g>
+    <g class="foot"><path fill="#121829" d="M10 18h5v3h1v3h-6z"/><path fill="#f9edce" d="M11 21h4v2h-4z"/></g>
+    <path fill="#101321" d="M5 12h10v2h2v5h-3v1H5v-1H2v-5h3z"/>
+    <path fill="#313448" d="M5 13h9v1h2v2h-3v3H6v-3H3v-2h2z"/>
+    <path fill="#181a27" d="M6 15h7v4H6z"/>
+    <path fill="#cd8059" d="M8 12h4v2h-1v1H9v-1H8zM3 16h2v2H3zM14 16h2v2h-2z"/>
+    <path fill="#68718b" d="M6 13h2v1h1v2H8v-1H6zM12 13h2v2h-2v1h-1v-2h1z"/>
+    <path fill="#101321" d="M2 4h2V2h3V1h6v1h3v1h2v3h1v3h-2v2h-2v2H6v-1H4v-2H2V8H1V5h1z"/>
+    <path fill="#ac6049" d="M5 6h10v3h1v2h-3v1H6v-1H5z"/>
+    <path fill="#ea9e69" d="M5 7h4V6h2v1h2v4h-2v1H7v-1H5zM14 9h2v1h-2z"/>
+    <path fill="#161724" d="M6 8h1v2H6zM11 8h1v2h-1zM4 5h8v1H8v1H6v1H4z"/>
+    <path fill="#363344" d="M3 4h2V3h3V2h4v1H9v1H6v1H3zM10 5h3V4h3v1h-2v1h-4zM15 6h2v2h-2z"/>
+    <path fill="#92513f" d="M8 11h2v1H8z"/>
+  </g></svg>`;
+route.querySelector('.terrain').append(avatar);
+let distance = checkpoints[3];
+let walkFrame;
+function walkTo(stop) {
+  cancelAnimationFrame(walkFrame);
+  const target = checkpoints[stop];
+  let previous = performance.now();
+  function step(now) {
+    const remaining = target - distance;
+    const stride = Math.max(0, now - previous) * .36;
+    previous = now;
+    const arrived = Math.abs(remaining) <= stride || reducedMotion.matches || document.body.classList.contains('motion-off');
+    distance = arrived ? target : distance + Math.sign(remaining) * stride;
+    const point = trail.getPointAtLength(distance);
+    avatar.style.left = point.x / 6 + '%';
+    avatar.style.top = point.y / 3.9 + '%';
+    avatar.classList.toggle('walking', !arrived);
+    avatar.classList.toggle('east', arrived ? stop < 2 : remaining > 0);
+    route.classList.toggle('in-transit', !arrived);
+    if (!arrived) walkFrame = requestAnimationFrame(step);
+  }
+  step(previous);
+}
 let currentStop;
 const stops = selector(route.querySelector('.terrain'), ['Mirae Asset','BITS Pilani','BNP Paribas','Bank of Baroda'], i => {
   currentStop = i;
+  walkTo(i);
   const info = route.querySelector('.job-info');
   info.replaceChildren(...[...jobs[i].children].map(child => child.cloneNode(true)));
   route.querySelector('.map-controls span').textContent = 'STOP 0' + (i+1) + ' / 04';
@@ -60,8 +107,8 @@ stops.buttons.forEach((button,i)=>{
 route.querySelectorAll('.map-controls button').forEach((button,i)=>{
   button.onclick = () => stops.select((currentStop+(i?1:3))%4);
 });
-stops.select(3);
 document.querySelector('.experience-list').before(route);
+stops.select(3);
 document.querySelector('.experience-list').classList.add('fallback');
 
 const branches = [
@@ -91,6 +138,8 @@ const skillChoice = selector(nodes,entries.map(entry=>entry[0]), i=>{
   const [name,copy,link,index] = entries[i];
   const [branch,icon,color] = branches[Math.floor(i/3)];
   tree.style.setProperty('--selected',color);
+  nodes.dataset.active = branch;
+  [...nodes.children].forEach((column,j) => column.classList.toggle('lit',j === Math.floor(i/3)));
   tree.querySelector('small').textContent = icon+' / '+branch;
   tree.querySelector('h3').textContent = name;
   tree.querySelector('p').textContent = copy;

@@ -68,3 +68,41 @@
  .nodes .branch button {font-size:10px;letter-spacing:-.7px}
 }
 @media print {.fallback,.kit-list .toolkit-groups{display:block}.route,.skill-board{display:none}}
+
+.walker {
+  position:absolute; z-index:2; pointer-events:none;
+  width:clamp(27px,6.5%,50px); transform:translate(-50%,-74%);
+  filter:drop-shadow(0 -1px #ffecab) drop-shadow(0 1px 1px #0c1927);
+}
+.walker.east svg {transform:scaleX(-1)}
+.route:not(.in-transit) .terrain button[aria-pressed=true]::before {visibility:hidden}
+.terrain button[aria-pressed=true]::after {display:none}
+.terrain button {gap:10px}
+.walker.walking .sprite {animation:bounce-step .18s steps(2) infinite alternate}
+.walker.walking .foot {animation:stride .36s steps(2) infinite alternate}
+.walker.walking .foot:nth-child(2) {animation-delay:-.36s}
+@keyframes bounce-step {to {transform:translateY(-1px)}}
+@keyframes stride {from {transform:translate(-2px,-1px)} to {transform:translate(2px,0)}}
+
+.nodes::after {color:var(--selected);text-shadow:0 0 12px var(--selected)}
+.nodes {--rail:35.33%;--wire:#466572}
+.nodes::before {
+  border:0;height:2px;background:var(--wire);
+  left:calc(50% - var(--rail));right:calc(50% - var(--rail));
+}
+.nodes[data-active=Build]::before {background:linear-gradient(to right,var(--selected) 50%,var(--wire) 50%)}
+.nodes[data-active=Analyze]::before {background:linear-gradient(to left,var(--selected) 50%,var(--wire) 50%)}
+.branch:not(.lit)::before {opacity:.32}
+.branch.lit::before {
+  border:0;width:3px;background:var(--branch);
+  box-shadow:0 0 7px var(--branch),0 0 15px var(--branch);
+}
+.branch.lit strong {text-shadow:0 0 10px var(--branch)}
+.branch.lit button[aria-pressed=true] {box-shadow:0 0 14px color-mix(in srgb,var(--branch) 55%, transparent),4px 4px #26384b}
+@media(prefers-reduced-motion:no-preference){
+  .branch.lit::before {transform-origin:top;animation:power-up .35s ease-out}
+  .branch.lit button[aria-pressed=true] {animation:charge .35s ease-out}
+}
+@keyframes power-up {from {transform:scaleY(0)}}
+@keyframes charge {from {filter:brightness(1.5)}}
+@media(max-width:700px){.nodes {--rail:34%}}

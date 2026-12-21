@@ -1,4 +1,4 @@
-# Abhav Singh — portfolio
+# Abhav Singh | portfolio
 
 A static portfolio for GitHub Pages. No build step or runtime dependencies.
 
