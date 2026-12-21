@@ -85,54 +85,145 @@ window.addEventListener('resize', updateScroll);
 filters?.addEventListener('click', updateScroll);
 updateScroll();
 
-// A quiet, keyboard-accessible five-star detour. No timer or sound.
+// Both maps use independent copies of the same pixel sprite.
+const field = document.querySelector('.star-field');
+const universe = field.querySelector('.pixel-universe');
+const player = document.getElementById('avatar-template').content.firstElementChild.cloneNode(true);
+field.append(player);
 const playStars = document.getElementById('play-stars');
-const starTargets = document.querySelector('.star-targets');
-const stars = [...document.querySelectorAll('.star-target')];
+const starTargets = field.querySelector('.star-targets');
+const stars = [...starTargets.querySelectorAll('button')].map(button => ({
+  button, x: parseFloat(button.style.getPropertyValue('--x')) * 5.6,
+  y: parseFloat(button.style.getPropertyValue('--y')) * 5
+}));
 const starScore = document.getElementById('star-score');
 const gameStatus = document.getElementById('game-status');
-let collected = 0;
-let playing = false;
-document.querySelector('.arcade-controls').hidden = false;
-playStars.addEventListener('click', () => {
-  if (playing) {
-    playing = false;
-    starTargets.hidden = true;
-    playStars.textContent = 'Insert coin →';
-    gameStatus.textContent = 'Back to exploring. Play whenever you like.';
-    return;
-  }
+const held = new Set();
+const arrows = ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'];
+let x = 280, y = 452, destination, frame, lastTime, playing = false, collected = 0;
+function drawPlayer() {
+  player.style.left = x / 5.6 + '%';
+  player.style.top = y / 5 + '%';
+}
+function halt() {
+  cancelAnimationFrame(frame);
+  frame = null;
+  held.clear();
+  destination = null;
+  player.classList.remove('walking');
+}
+function finish(won) {
+  halt();
+  playing = false;
+  field.classList.remove('active');
+  field.removeAttribute('tabindex');
+  starTargets.hidden = true;
+  playStars.textContent = won ? 'Play again ↻' : 'Insert coin →';
+  gameStatus.textContent = won ? 'All five stars! Nicely played.' : 'Ready for another run?';
+  if (!won) resetPlayer();
+  playStars.focus({preventScroll:true});
+}
+function resetPlayer() {
+  x = 280;
+  y = 452;
   collected = 0;
-  playing = true;
+  player.classList.add('east');
   starScore.textContent = 'STARS 00 / 05';
-  stars.forEach((star) => {
-    star.disabled = false;
-    star.textContent = '✦';
-  });
+  stars.forEach(({button}) => button.disabled = false);
+  drawPlayer();
+}
+function move(dx,dy) {
+  x = Math.max(30,Math.min(530,x+dx));
+  y = Math.max(36,Math.min(464,y+dy));
+  if (dx) player.classList.toggle('east',dx>0);
+  drawPlayer();
+  for (const star of stars) {
+    if (star.button.disabled || Math.hypot(x-star.x,y-star.y)>36) continue;
+    if (document.activeElement === star.button) field.focus({preventScroll:true});
+    star.button.disabled = true;
+    collected++;
+    starScore.textContent = 'STARS 0'+collected+' / 05';
+    gameStatus.textContent = collected+' of 5 stars collected.';
+    if (collected === stars.length) finish(true);
+  }
+}
+function tick(now) {
+  frame = null;
+  const step = Math.min(50,now-lastTime)*.34;
+  lastTime = now;
+  const dx = destination ? destination.x-x : held.has('ArrowRight')-held.has('ArrowLeft');
+  const dy = destination ? destination.y-y : held.has('ArrowDown')-held.has('ArrowUp');
+  const length = Math.hypot(dx,dy);
+  if (!length || !playing) return halt();
+  const scale = destination ? Math.min(1,step/length) : step/length;
+  move(dx*scale,dy*scale);
+  if (destination && length<=step) destination = null;
+  if (playing && (held.size || destination)) frame = requestAnimationFrame(tick);
+  else player.classList.remove('walking');
+}
+function startMoving() {
+  if (frame != null) return;
+  lastTime = performance.now();
+  player.classList.add('walking');
+  frame = requestAnimationFrame(tick);
+}
+function walkToPoint(point) {
+  if (!playing) return;
+  held.clear();
+  destination = point;
+  startMoving();
+}
+field.addEventListener('keydown',event=>{
+  if (!playing) return;
+  if (event.key === 'Escape') return finish(false);
+  if (!arrows.includes(event.key) || event.altKey || event.metaKey || event.ctrlKey) return;
+  event.preventDefault();
+  if (held.has(event.key)) return;
+  destination = null;
+  held.add(event.key);
+  // Even a quick tap between animation frames takes a small step.
+  const [dx,dy] = [[-10,0],[10,0],[0,-10],[0,10]][arrows.indexOf(event.key)];
+  move(dx,dy);
+  if (playing) startMoving();
+});
+field.addEventListener('keyup',event=>held.delete(event.key));
+field.addEventListener('focusout',event=>{
+  if (!field.contains(event.relatedTarget)) halt();
+});
+window.addEventListener('blur',halt);
+function aim(event) {
+  // Convert screen coordinates through the tilted cabinet and responsive SVG.
+  const point = new DOMPoint(event.clientX,event.clientY).matrixTransform(universe.getScreenCTM().inverse());
+  walkToPoint({x:Math.max(30,Math.min(530,point.x)),y:Math.max(36,Math.min(464,point.y))});
+}
+field.addEventListener('pointerdown',event=>{
+  if (!playing || !event.isPrimary || event.button!==0) return;
+  event.preventDefault();
+  field.focus({preventScroll:true});
+  field.setPointerCapture(event.pointerId);
+  const star = stars.find(item=>item.button===event.target);
+  if (star) walkToPoint(star);
+  else aim(event);
+});
+field.addEventListener('pointermove',event=>{
+  if (playing && field.hasPointerCapture(event.pointerId)) aim(event);
+});
+field.addEventListener('pointercancel',halt);
+stars.forEach(star=>star.button.addEventListener('click',()=>walkToPoint(star)));
+drawPlayer();
+document.querySelector('.arcade-controls').hidden = false;
+playStars.onclick = () => {
+  if (playing) return finish(false);
+  resetPlayer();
+  playing = true;
+  field.tabIndex = 0;
+  field.classList.add('active');
   starTargets.hidden = false;
   playStars.textContent = 'Exit game ×';
-  gameStatus.textContent = 'Click the stars, or use Tab and Enter.';
-  stars[0].focus({ preventScroll: true });
-});
-stars.forEach((star) => {
-  star.addEventListener('click', () => {
-    if (star.disabled || !playing) return;
-    star.disabled = true;
-    star.textContent = '✓';
-    collected += 1;
-    starScore.textContent = `STARS ${String(collected).padStart(2, '0')} / 05`;
-    if (collected === stars.length) {
-      playing = false;
-      gameStatus.textContent = 'Quest complete. Curiosity +5. Nicely played!';
-      playStars.textContent = 'Play again ↻';
-      playStars.focus({ preventScroll: true });
-    } else {
-      gameStatus.textContent = `${collected} of 5 stars found. Keep exploring.`;
-      const nextStar = stars.find((item) => !item.disabled);
-      nextStar.focus({ preventScroll: true });
-    }
-  });
-});
+  gameStatus.textContent = 'Use the arrow keys, tap or drag to collect all five stars.';
+  field.focus({preventScroll:true});
+  field.closest('.arcade-scene').scrollIntoView({block:'nearest'});
+};
 
 // Native modal dialogs keep keyboard focus inside the project briefing.
 const projectBriefings = [

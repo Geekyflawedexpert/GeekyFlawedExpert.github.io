@@ -10,7 +10,7 @@ Run `python3 -m http.server 8000` from this directory, then open http://localhos
 
 - `index.html`: biography, projects, experience, toolkit, and contact links.
 - `styles.css`: responsive retro arcade design, pixel illustrations, optional animations, and print styles.
-- `script.js`: accessible project filtering, motion preference, scroll progress, section navigation, a keyboard-accessible five-star mini game, and copyright year. All content and navigation remain available without JavaScript.
+- `script.js`: accessible project filtering, motion preference, scroll progress, section navigation, a keyboard and touch star game with a shared map sprite, and copyright year. All content and navigation remain available without JavaScript.
 - `resume.pdf`: existing downloadable résumé. Replace this file when updating the résumé.
 - `images/image.png`: existing portrait.
 

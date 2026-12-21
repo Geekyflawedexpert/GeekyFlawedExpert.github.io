@@ -10,11 +10,11 @@
   <meta property="og:type" content="website">
   <title>Abhav Singh | Economics, code &amp; curiosity</title>
   <link rel="icon" href="assets/mark.svg?v=retro-2" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=visuals-1">
+  <link rel="stylesheet" href="styles.css?v=stars2">
   <script src="playground.js?v=visuals-1" defer></script>
-  <script src="script.js?v=visuals-1" defer></script>
-  <link rel="stylesheet" href="journey.css?v=walk1">
-  <script defer src="journey.js?v=walk1"></script>
+  <script src="script.js?v=stars2" defer></script>
+  <link rel="stylesheet" href="journey.css?v=stars2">
+  <script defer src="journey.js?v=stars2"></script>
 </head>
 <body id="top">
   <div class="scroll-meter" aria-hidden="true"><span></span></div>
@@ -32,6 +32,24 @@
       </div>
       <div class="hero-art arcade-scene">
         <div class="arcade-hud"><span aria-hidden="true">✦ SECTOR 01</span><span id="star-score">STARS 00 / 05</span></div>
+        <template id="avatar-template"><span class="walker" aria-hidden="true"><svg viewBox="0 0 20 25" shape-rendering="crispEdges">
+  <ellipse cx="10" cy="23" rx="9" ry="2" fill="#0b1d27" opacity=".65"/>
+  <g class="sprite">
+    <g class="foot"><path fill="#121829" d="M5 18h5v6H4v-3h1z"/><path fill="#f9edce" d="M5 21h4v2H5z"/></g>
+    <g class="foot"><path fill="#121829" d="M10 18h5v3h1v3h-6z"/><path fill="#f9edce" d="M11 21h4v2h-4z"/></g>
+    <path fill="#101321" d="M5 12h10v2h2v5h-3v1H5v-1H2v-5h3z"/>
+    <path fill="#313448" d="M5 13h9v1h2v2h-3v3H6v-3H3v-2h2z"/>
+    <path fill="#181a27" d="M6 15h7v4H6z"/>
+    <path fill="#cd8059" d="M8 12h4v2h-1v1H9v-1H8zM3 16h2v2H3zM14 16h2v2h-2z"/>
+    <path fill="#68718b" d="M6 13h2v1h1v2H8v-1H6zM12 13h2v2h-2v1h-1v-2h1z"/>
+    <path fill="#101321" d="M2 4h2V2h3V1h6v1h3v1h2v3h1v3h-2v2h-2v2H6v-1H4v-2H2V8H1V5h1z"/>
+    <path fill="#ac6049" d="M5 6h10v3h1v2h-3v1H6v-1H5z"/>
+    <path fill="#ea9e69" d="M5 7h4V6h2v1h2v4h-2v1H7v-1H5zM14 9h2v1h-2z"/>
+    <path fill="#161724" d="M6 8h1v2H6zM11 8h1v2h-1zM4 5h8v1H8v1H6v1H4z"/>
+    <path fill="#363344" d="M3 4h2V3h3V2h4v1H9v1H6v1H3zM10 5h3V4h3v1h-2v1h-4zM15 6h2v2h-2z"/>
+    <path fill="#92513f" d="M8 11h2v1H8z"/>
+  </g></svg></span></template>
+        <div class="star-field" role="group" aria-label="Star quest. Move Abhav with arrow keys, tap or drag. Press Escape to exit.">
         <svg class="pixel-universe" viewBox="0 0 560 500" fill="none" role="img" aria-label="Pixel art planet above a mountain landscape, with an orbital path and scattered stars." shape-rendering="crispEdges">
           <defs><pattern id="space-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#86e4b6" stroke-opacity=".06"/></pattern><pattern id="planet-dots" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#101827" fill-opacity=".18"/></pattern></defs>
           <rect width="560" height="500" fill="url(#space-grid)"/>
@@ -49,7 +67,8 @@
           <button class="star-target" style="--x:82%;--y:57%" aria-label="Collect star 4">✦</button>
           <button class="star-target" style="--x:57%;--y:37%" aria-label="Collect star 5">✦</button>
         </div>
-        <div class="arcade-controls" hidden><button id="play-stars" type="button">Insert coin →</button><span id="game-status" role="status" aria-live="polite">A tiny detour. Five stars to find.</span></div>
+        </div>
+        <div class="arcade-controls" hidden><button id="play-stars" type="button">Insert coin →</button><span id="game-status" role="status" aria-live="polite">Move Abhav with the arrow keys or touch to collect five stars.</span></div>
       </div>
       <div class="hero-bottom"><span>Economics × Machine learning × Product</span><button class="motion-toggle" type="button" aria-pressed="false" hidden>Motion: on</button></div>
     </section>

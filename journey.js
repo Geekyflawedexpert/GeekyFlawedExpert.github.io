@@ -48,26 +48,7 @@ route.innerHTML = `
 // Distances along the dotted SVG path, in map units.
 const trail = route.querySelector('#trail');
 const checkpoints = [0, 203, 486, 730];
-const avatar = document.createElement('span');
-avatar.className = 'walker';
-avatar.setAttribute('aria-hidden','true');
-avatar.innerHTML = `<svg viewBox="0 0 20 25" shape-rendering="crispEdges">
-  <ellipse cx="10" cy="23" rx="9" ry="2" fill="#0b1d27" opacity=".65"/>
-  <g class="sprite">
-    <g class="foot"><path fill="#121829" d="M5 18h5v6H4v-3h1z"/><path fill="#f9edce" d="M5 21h4v2H5z"/></g>
-    <g class="foot"><path fill="#121829" d="M10 18h5v3h1v3h-6z"/><path fill="#f9edce" d="M11 21h4v2h-4z"/></g>
-    <path fill="#101321" d="M5 12h10v2h2v5h-3v1H5v-1H2v-5h3z"/>
-    <path fill="#313448" d="M5 13h9v1h2v2h-3v3H6v-3H3v-2h2z"/>
-    <path fill="#181a27" d="M6 15h7v4H6z"/>
-    <path fill="#cd8059" d="M8 12h4v2h-1v1H9v-1H8zM3 16h2v2H3zM14 16h2v2h-2z"/>
-    <path fill="#68718b" d="M6 13h2v1h1v2H8v-1H6zM12 13h2v2h-2v1h-1v-2h1z"/>
-    <path fill="#101321" d="M2 4h2V2h3V1h6v1h3v1h2v3h1v3h-2v2h-2v2H6v-1H4v-2H2V8H1V5h1z"/>
-    <path fill="#ac6049" d="M5 6h10v3h1v2h-3v1H6v-1H5z"/>
-    <path fill="#ea9e69" d="M5 7h4V6h2v1h2v4h-2v1H7v-1H5zM14 9h2v1h-2z"/>
-    <path fill="#161724" d="M6 8h1v2H6zM11 8h1v2h-1zM4 5h8v1H8v1H6v1H4z"/>
-    <path fill="#363344" d="M3 4h2V3h3V2h4v1H9v1H6v1H3zM10 5h3V4h3v1h-2v1h-4zM15 6h2v2h-2z"/>
-    <path fill="#92513f" d="M8 11h2v1H8z"/>
-  </g></svg>`;
+const avatar = document.getElementById('avatar-template').content.firstElementChild.cloneNode(true);
 route.querySelector('.terrain').append(avatar);
 let distance = checkpoints[3];
 let walkFrame;
