@@ -21,3 +21,5 @@ Google Fonts are optional; system font fallbacks work if they are unavailable. T
 Deploy using the repository's existing GitHub Pages configuration (main branch, root).
 
 Motion follows the system reduced-motion preference and can be disabled using the Motion button; the preference is stored locally when storage is available. The mini game uses no timer, sound, or external service.
+
+Project cards open native modal briefings with keyboard focus management, Escape and backdrop dismissal, and source links where available. The heading button covers each card while repository links remain separate controls. Without JavaScript, card summaries and source links stay available.

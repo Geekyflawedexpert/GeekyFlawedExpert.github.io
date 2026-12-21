@@ -89,3 +89,59 @@ html:has(body.motion-off) { scroll-behavior: auto; }
 @media (max-width:1000px) { h1 { font-size: 77px; } .arcade-controls { gap: 10px; padding-inline: 12px; } .arcade-hud { font-size: 9px; padding-inline: 12px; } }
 @media (max-width:700px) { h1 { font-size: clamp(61px,14vw,83px); letter-spacing: -2px; } h2 { font-size: 44px; } .hero-art { width: 100%; } .hero .eyebrow { font-size: 8px; letter-spacing: 1px; } .arcade-controls { min-height: 75px; } .arcade-hud { font-size: 9px; } .hero-bottom { align-items: start; } .hero-bottom .motion-toggle { white-space: nowrap; font-size: 8px; } .contact-main h2 { font-size: 40px; } .visual-footer { font-size: 22px; } }
 @media print { :root { color-scheme: light; --paper: white; --ink: black; --muted: #333; --line: #aaa; } body { background: white; } .scroll-meter, .motion-toggle { display: none !important; } .work-section, .project, .contact-section { background: white; color: black; } h1 em, h2 em, .eyebrow, .contact-main em { color: black; } }
+
+/* Project files open like a game briefing, with native modal focus handling. */
+.has-details { position: relative; }
+.project-open {
+  appearance: none;
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.project-open::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.project-open:focus-visible { outline: none; }
+.has-details:has(.project-open:focus-visible) { outline: 2px solid #f2d881; outline-offset: 5px; }
+.has-details .project-link { position: relative; z-index: 2; }
+.project-detail-hint { font: 10px 'Courier New', monospace; color: #86e4b6; margin-left: auto; white-space: nowrap; }
+.has-details:hover .project-detail-hint { color: #f2d881; }
+.project-dialog-open { overflow: hidden; }
+.project-dialog {
+  width: min(760px, calc(100% - 40px));
+  max-height: calc(100dvh - 64px);
+  padding: 0;
+  color: var(--ink);
+  background: #101827;
+  border: 1px solid #86e4b6;
+  box-shadow: 8px 8px 0 #86e4b633;
+  overscroll-behavior: contain;
+}
+.project-dialog::backdrop { background: #050b16d9; backdrop-filter: blur(4px); }
+.briefing-bar { position: sticky; top: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 14px 22px; background: #1c3339; border-bottom: 1px solid #42615e; }
+.briefing-bar > span { font: 10px 'Courier New', monospace; letter-spacing: 1px; color: #86e4b6; }
+.briefing-bar button { min-height: 38px; padding: 6px 12px; background: #101827; border: 1px solid #86e4b6; color: #dce9da; font: 12px 'Courier New', monospace; cursor: pointer; white-space: nowrap; }
+.briefing-bar button:hover { color: #101827; background: #86e4b6; }
+.briefing-body { padding: 32px 38px; }
+.briefing-body .eyebrow { margin-bottom: 14px; font-size: 10px; }
+.briefing-body h2 { font-size: 52px; line-height: 1; margin-bottom: 22px; }
+.briefing-body > .tags { padding-bottom: 26px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+#project-detail-content section + section { margin-top: 25px; }
+#project-detail-content h3 { font-size: 15px; letter-spacing: 0; margin-bottom: 10px; color: #f2d881; }
+#project-detail-content p { color: var(--muted); font-size: 14px; line-height: 1.85; margin: 0; }
+.briefing-footer { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between; }
+.briefing-footer > span { font: 10px 'Courier New', monospace; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) { body:not(.motion-off) .project-dialog[open] { animation: pixel-arrive .2s ease-out both; } }
+@media (max-width: 700px) {
+  .project-dialog { width: calc(100% - 24px); max-height: calc(100dvh - 32px); box-shadow: 4px 4px 0 #86e4b633; }
+  .briefing-bar { padding: 10px 16px; }
+  .briefing-bar > span { font-size: 8px; letter-spacing: .5px; }
+  .briefing-body { padding: 25px 20px; }
+  .briefing-body h2 { font-size: 40px; }
+  #project-detail-content p { font-size: 13px; }
+}
+@media print { .project-detail-hint, .project-dialog { display: none !important; } }
