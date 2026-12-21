@@ -201,9 +201,12 @@ if (projectDialog && typeof projectDialog.showModal === 'function') {
       detailMeta.textContent = project.querySelector('.project-meta > span').textContent;
       detailContent.replaceChildren();
       const briefing = projectBriefings[index];
-      [['The idea', briefing.overview], ['How it works', briefing.approach], ['Where it stands', briefing.status], ['A closer look', briefing.takeaway]].forEach(([label, text]) => {
-        const section = document.createElement('section');
-        const subheading = document.createElement('h3');
+      renderProjectMedia(document.getElementById('project-detail-media'), index);
+      renderProjectDemo(document.getElementById('project-detail-demo'), index);
+      setDetailView(index === 0 ? 'media' : 'demo');
+      [['The idea', briefing.overview], ['Under the hood', briefing.approach], ['Where it stands', briefing.status], ['A closer look', briefing.takeaway]].forEach(([label, text], sectionIndex) => {
+        const section = document.createElement(sectionIndex === 0 ? 'section' : 'details');
+        const subheading = document.createElement(sectionIndex === 0 ? 'h3' : 'summary');
         subheading.textContent = label;
         const paragraph = document.createElement('p');
         paragraph.textContent = text;
@@ -227,3 +230,26 @@ if (projectDialog && typeof projectDialog.showModal === 'function') {
   });
   projectDialog.addEventListener('close', () => document.body.classList.remove('project-dialog-open'));
 }
+
+// The same little experiments are available outside the project panels.
+const detailViewPicker = document.querySelector('.detail-view-picker');
+function setDetailView(view) {
+  document.getElementById('project-detail-media').hidden = view !== 'media';
+  document.getElementById('project-detail-demo').hidden = view !== 'demo';
+  detailViewPicker.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
+}
+detailViewPicker.addEventListener('click', event => {
+  const button = event.target.closest('button[data-view]');
+  if (button) setDetailView(button.dataset.view);
+});
+const projectArcade = document.getElementById('playground');
+const mainDemo = document.getElementById('main-project-demo');
+projectArcade.hidden = false;
+renderProjectDemo(mainDemo, 0);
+document.querySelector('.cartridge-picker').addEventListener('click', event => {
+  const button = event.target.closest('button[data-demo]');
+  if (!button) return;
+  document.querySelectorAll('.cartridge-picker button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  renderProjectDemo(mainDemo, Number(button.dataset.demo));
+  updateScroll();
+});
