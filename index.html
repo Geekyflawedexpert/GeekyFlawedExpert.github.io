@@ -1,355 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abhav Singh — Finance & Technology Enthusiast</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Abhav Singh — Economics at IIT Bombay. Selected work in financial research, applied machine learning, and thoughtful software.">
+  <meta name="theme-color" content="#f5f3eb">
+  <meta property="og:title" content="Abhav Singh — Economics, data & things that work">
+  <meta property="og:description" content="A portfolio of financial research, applied machine learning, and thoughtful software.">
+  <meta property="og:type" content="website">
+  <title>Abhav Singh — Economics, data & things that work</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body id="top">
-    <!-- Starfield Background -->
-    <canvas id="starfield"></canvas>
-    
-    <!-- Floating particles -->
-    <div class="particles-container"></div>
-    
-    <div class="container">
-        <!-- Retro Header -->
-        <header class="retro-header">
-            <div class="ascii-art">
-                <pre id="asciiName">
- ╦ ╦╔═╗╦  ╦  ╔═╗  ╦ ╦╔═╗╦═╗╦  ╔╦╗
- ╠═╣║╣ ║  ║  ║ ║  ║║║║ ║╠╦╝║   ║║
- ╩ ╩╚═╝╩═╝╩═╝╚═╝  ╚╩╝╚═╝╩╚═╩═╝═╩╝
-                </pre>
-            </div>
-            
-            <div class="pixel-avatar">
-                <img src="images/image.png" alt="Abhav Singh" class="pixel-img" id="profileImg" width="512" height="512">
-            </div>
-            
-                <div class="glitch-text">
-                <h1 data-text="Abhav Singh">Abhav Singh</h1>
-                <div class="typing-effect">
-                    <span id="typedText"></span><span class="cursor">|</span>
-                </div>
-            </div>
-            
-            <div class="retro-badges">
-                <img src="https://img.shields.io/badge/Status-Open_to_Opportunities-brightgreen?style=for-the-badge" alt="Status">
-                <img src="https://img.shields.io/badge/Location-IIT_Bombay-blue?style=for-the-badge" alt="Location">
-                <img src="https://img.shields.io/badge/CGPA-8.4-orange?style=for-the-badge" alt="CGPA">
-            </div>
-        </header>
-
-        <!-- Quick Links Bar -->
-        <div class="quick-links">
-            <a href="#about"><i class="fas fa-user"></i> About</a>
-            <a href="#projects"><i class="fas fa-code"></i> Projects</a>
-            <a href="#skills"><i class="fas fa-laptop-code"></i> Skills</a>
-            <a href="mailto:abhav.singh@iitb.ac.in"><i class="fas fa-envelope"></i> Contact</a>
-            <a href="https://github.com/GeekyFlawedExpert" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-            <a href="resume.pdf" download><i class="fas fa-download"></i> Resume</a>
-        </div>
-
-        <!-- Terminal-style About Section -->
-        <section class="section terminal-section" id="about">
-            <div class="terminal-header">
-                <span class="terminal-btn close"></span>
-                <span class="terminal-btn minimize"></span>
-                <span class="terminal-btn maximize"></span>
-                <span class="terminal-title">~/about_me</span>
-            </div>
-            <div class="terminal-body">
-                <p class="terminal-line"><span class="prompt">$</span> cat about.txt</p>
-                <p class="terminal-output">
-                    I'm Abhav Singh — B.S. (Economics) at IIT Bombay (2023–27), CGPA 8.4. Pursuing a Minor in Data Science & Artificial Intelligence (C‑MInDS).
-                    <br><br>
-                    Currently a Business Finance Intern at Bank of Baroda, where I analyze financial metrics, build predictive models for financial behavior, and generate strategic insights for credit and fee structures.
-                    <br><br>
-                    Prior internships include Predictive Modeling at BNP Paribas Mutual Fund and Web Parsing for Mirae Asset. I'm passionate about applying data science & ML to solve complex problems in finance and policy.
-                    <br><br>
-                    Contact: <a href="mailto:abhav.singh@iitb.ac.in">abhav.singh@iitb.ac.in</a>
-                </p>
-            </div>
-        </section>
-
-        <!-- Education Section -->
-        <section class="section">
-            <h2><i class="fas fa-graduation-cap"></i> Education</h2>
-            <div class="education-item">
-                <div class="edu-header">
-                    <h3>Indian Institute of Technology Bombay</h3>
-                    <span class="date">2023 – 2027</span>
-                </div>
-                <p class="degree">B.S. in Economics</p>
-                <p><strong>CGPA:</strong> 8.4</p>
-                <p><strong>Minor:</strong> Data Science & Artificial Intelligence (C‑MInDS)</p>
-                <p><strong>Notable:</strong> Achieved 99.71 percentile in JEE Main and 99.04 percentile in JEE Advanced.</p>
-            </div>
-        </section>
-
-        <!-- Research Interests Section -->
-        <section class="section">
-            <h2><i class="fas fa-flask"></i> Research Interests</h2>
-            <div class="interests-grid">
-                <div class="interest-item ml-animation">
-                    <i class="fas fa-chart-line"></i>
-                    <h3>Financial Economics</h3>
-                    <p>Credit risk pricing, banking, and financial markets</p>
-                    <div class="particles"></div>
-                </div>
-                <div class="interest-item data-animation">
-                    <i class="fas fa-database"></i>
-                    <h3>Data Science</h3>
-                    <p>Predictive modeling and statistical analysis in finance</p>
-                    <div class="data-flow"></div>
-                </div>
-                <div class="interest-item code-animation">
-                    <i class="fas fa-laptop-code"></i>
-                    <h3>Applied Machine Learning</h3>
-                    <p>ML applications in economics and finance</p>
-                    <div class="code-matrix"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Pixel Art Projects Section -->
-        <section class="section pixel-section" id="projects">
-            <h2 class="retro-title">
-                <span class="blink">►</span> SELECTED PROJECTS <span class="blink">◄</span>
-            </h2>
-            
-            <div class="projects-grid">
-                <div class="project-card pixel-card">
-                    <div class="card-header">
-                        <span class="card-icon">📉</span>
-                        <h3>Impact of CDS Spread Changes on U.S. Banking</h3>
-                    </div>
-                    <div class="card-body">
-                        <p><strong>Research:</strong> Panel regression with fixed effects to study credit risk pricing across U.S. banks using CDS data.</p>
-                        <p>Analyzed how CDS spread shifts influence bank equity & bond pricing. Implemented panel regressions and robustness checks.</p>
-                    </div>
-                </div>
-
-                <div class="project-card pixel-card">
-                    <div class="card-header">
-                        <span class="card-icon">⚖️</span>
-                        <h3>Option Pricing Models — FinSearch</h3>
-                    </div>
-                    <div class="card-body">
-                        <p>Implemented Black–Scholes and Binomial Tree models and Monte Carlo simulations (8k iterations) to estimate option prices with >90% accuracy.</p>
-                    </div>
-                </div>
-
-                <div class="project-card pixel-card">
-                    <div class="card-header">
-                        <span class="card-icon">�</span>
-                        <h3>Equity Research Automation</h3>
-                    </div>
-                    <div class="card-body">
-                        <p>Built automated pipelines for equity research using Python: data fetching, ratio analysis, SMA/EMA, volatility and correlation metrics.</p>
-                    </div>
-                </div>
-
-                <div class="project-card pixel-card">
-                    <div class="card-header">
-                        <span class="card-icon">🤖</span>
-                        <h3>Tools for Algorithmic Trading</h3>
-                    </div>
-                    <div class="card-body">
-                        <p>Designed a no-code trading platform using LangChain, Pinecone embeddings and an LLM to generate algorithmic trading strategies from prompts.</p>
-                    </div>
-                </div>
-
-                <div class="project-card pixel-card">
-                    <div class="card-header">
-                        <span class="card-icon">📊</span>
-                        <h3>Optimal Control of Markov Decision Process</h3>
-                    </div>
-                    <div class="card-body">
-                        <p>Developed optimal control strategies in MDPs via linear programming to optimize long-term rewards and reduce costs.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Skills with Progress Bars -->
-        <section class="section skills-section" id="skills">
-            <h2 class="retro-title">
-                <span class="blink">►</span> SKILL TREE <span class="blink">◄</span>
-            </h2>
-            
-            <div class="skills-container-new">
-                <div class="skill-category-new">
-                    <h3><i class="fas fa-code"></i> Programming Languages</h3>
-                    <div class="skill-bar-container">
-                        <div class="skill-bar-item">
-                            <div class="skill-label">
-                                <span>Python</span>
-                                <span class="skill-level">Intermediate</span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-fill" style="width: 60%"></div></div>
-                        </div>
-                        <div class="skill-bar-item">
-                            <div class="skill-label">
-                                <span>C++</span>
-                                <span class="skill-level">Intermediate</span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-fill" style="width: 60%"></div></div>
-                        </div>
-                        <div class="skill-bar-item">
-                            <div class="skill-label">
-                                <span>JavaScript</span>
-                                <span class="skill-level">Beginner</span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-fill" style="width: 35%"></div></div>
-                        </div>
-                        <div class="skill-bar-item">
-                            <div class="skill-label">
-                                <span>SQL</span>
-                                <span class="skill-level">Beginner</span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-fill" style="width: 35%"></div></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-category-new">
-                    <h3><i class="fas fa-brain"></i> ML/AI Frameworks</h3>
-                    <div class="skill-tags-retro">
-                        <span class="retro-tag">TensorFlow</span>
-                        <span class="retro-tag">PyTorch</span>
-                        <span class="retro-tag">Keras</span>
-                        <span class="retro-tag">scikit-learn</span>
-                        <span class="retro-tag">OpenCV</span>
-                        <span class="retro-tag">Hugging Face</span>
-                    </div>
-                </div>
-
-                <div class="skill-category-new">
-                    <h3><i class="fas fa-tools"></i> Tools & Technologies</h3>
-                    <div class="skill-tags-retro">
-                        <span class="retro-tag">Git</span>
-                        <span class="retro-tag">Docker</span>
-                        <span class="retro-tag">Linux</span>
-                        <span class="retro-tag">AWS</span>
-                        <span class="retro-tag">MongoDB</span>
-                        <span class="retro-tag">PostgreSQL</span>
-                        <span class="retro-tag">React</span>
-                        <span class="retro-tag">Node.js</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Experience Section -->
-        <section class="section">
-            <h2><i class="fas fa-briefcase"></i> Experience</h2>
-            
-            <div class="experience-item">
-                <div class="exp-header">
-                    <div>
-                        <h3>Business Finance Intern</h3>
-                        <p class="company">Bank of Baroda</p>
-                    </div>
-                    <span class="date">Jul 2025 - Present</span>
-                </div>
-                <ul>
-                    <li>Analyzed NIMs across 10+ private and PSU banks to identify key drivers (yields, CASA, credit) and inform fee/interest strategies.</li>
-                    <li>Reviewed ₹14,495 crore non-interest income by disaggregating 10+ fee sources (e.g., RAM, digital) and identifying revenue gaps.</li>
-                    <li>Built dashboards and produced insights used by senior management to prioritise fee optimisation and product changes.</li>
-                </ul>
-            </div>
-
-            <div class="experience-item">
-                <div class="exp-header">
-                    <div>
-                        <h3>Predictive Modeling Intern — Financial Behavior</h3>
-                        <p class="company">BNP Paribas Mutual Fund</p>
-                    </div>
-                    <span class="date">Jun 2025 - Aug 2025</span>
-                </div>
-                <ul>
-                    <li>Built a Random Forest model to predict scheme reinvestment using customer traits and transaction history.</li>
-                    <li>Backtested predictions on 3 years of monthly data for 700k investors to estimate reinvestment likelihood and validate model robustness.</li>
-                    <li>Worked with large-scale financial tables and implemented feature engineering for time-series investor behavior.</li>
-                </ul>
-            </div>
-
-            <div class="experience-item">
-                <div class="exp-header">
-                    <div>
-                        <h3>Research Intern — Credit Risk Pricing</h3>
-                        <p class="company">BITS Pilani (Hyderabad)</p>
-                    </div>
-                    <span class="date">Jun 2025 - Jul 2025</span>
-                </div>
-                <ul>
-                    <li>Conducted research on how Credit Default Swap (CDS) spread changes impact U.S. bank equity and bond pricing via credit risk channels.</li>
-                    <li>Employed panel regression with fixed effects to analyze credit risk pricing across multiple U.S. banks using CDS spread data.</li>
-                    <li>Worked under the guidance of Assoc. Dean R&D Prof. Swati Alok in the Dept. of Economics & Finance.</li>
-                </ul>
-            </div>
-
-            <div class="experience-item">
-                <div class="exp-header">
-                    <div>
-                        <h3>Software Development — Web Parsing</h3>
-                        <p class="company">Mirae Asset Management</p>
-                    </div>
-                    <span class="date">Dec 2024 - Jan 2025</span>
-                </div>
-                <ul>
-                    <li>Parsed financial news to assess evolving debt risks across 300+ companies, aiding the credit team with timely insights.</li>
-                    <li>Filtered credit-relevant news via URL keyword heuristics, summarized articles, and assigned credit-relevance scores for triage.</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Publications/Awards Section (Optional) -->
-        <section class="section">
-            <h2><i class="fas fa-award"></i> Honors & Awards</h2>
-            <ul class="awards-list">
-                <li><strong>JEE Mains:</strong> 99.71 percentile (among ~1.2M applicants)</li>
-                <li><strong>JEE Advanced:</strong> 99.04 percentile (among ~189k applicants)</li>
-                <li><strong>Academic:</strong> Secured perfect AA grade in 3 rigorous courses</li>
-                <li><strong>Entrepreneurship:</strong> Incubated ClimateVision — secured INR 3L pre‑incubation grant (Desai Sethi School of Entrepreneurship)</li>
-            </ul>
-        </section>
-
-        <!-- Footer -->
-        <footer class="retro-footer">
-            <div class="visitor-counter">
-                <img src="https://hit.yhype.me/github/profile?user_id=YOUR_GITHUB_ID" alt="Visitor Count">
-            </div>
-            
-            <div class="social-buttons">
-                <a href="https://github.com/GeekyFlawedExpert" target="_blank">
-                    <img src="https://img.shields.io/github/followers/GeekyFlawedExpert?style=social" alt="GitHub">
-                </a>
-                <a href="https://www.linkedin.com/in/abhav-singh1705" target="_blank">
-                    <img src="https://img.shields.io/badge/LinkedIn-Connect-blue?style=for-the-badge&logo=linkedin" alt="LinkedIn">
-                </a>
-                <a href="mailto:abhav.singh@iitb.ac.in">
-                    <img src="https://img.shields.io/badge/Email-abhav.singh@iitb.ac.in-red?style=for-the-badge&logo=gmail" alt="Email">
-                </a>
-            </div>
-            
-            <div class="footer-text">
-                <p class="blink-slow">⚡ Currently seeking research internship opportunities ⚡</p>
-                <p>Made with ❤️ and lots of ☕ | Last updated: <span id="lastUpdated"></span></p>
-                <p>© 2025 Abhav Singh. All rights reserved.</p>
-            </div>
-            
-            <div class="back-to-top">
-                <a href="#top" class="pixel-btn">↑ Back to Top</a>
-            </div>
-        </footer>
-    </div>
-
-    <script src="script.js"></script>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="#top" aria-label="Abhav Singh home">as<span>✳</span></a>
+    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a class="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy"><p class="eyebrow"><span class="dot"></span> Abhav Singh / IIT Bombay</p>
+        <h1 id="hero-title">Economics,<br>data &amp; <em>things<br>that work.</em></h1>
+        <p class="intro">I study how people and markets make decisions.<br class="desktop-break"> Then I build tools to make those decisions better.</p>
+        <div class="hero-actions"><a class="button" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a class="text-link" href="resume.pdf" download>Download résumé <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="hero-art" role="img" aria-label="An abstract composition of orbiting paths, a rising data curve, and a sun, representing economics, data, and experimentation.">
+        <svg viewBox="0 0 560 560" fill="none" aria-hidden="true"><defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#1e514a" stroke-opacity=".1"/></pattern><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V8" stroke="#1e514a" stroke-opacity=".35" stroke-width="2"/></pattern></defs><rect x="36" y="36" width="488" height="488" fill="url(#grid)"/><circle cx="287" cy="277" r="193" stroke="#1e514a"/><ellipse cx="287" cy="277" rx="104" ry="193" transform="rotate(43 287 277)" stroke="#1e514a"/><ellipse cx="287" cy="277" rx="193" ry="72" transform="rotate(-25 287 277)" stroke="#1e514a"/><circle cx="287" cy="277" r="113" fill="url(#hatch)"/><circle cx="389" cy="130" r="60" fill="#d8653f"/><path d="M74 397L147 372L211 389L273 305L330 326L405 234L481 205" stroke="#f5f3eb" stroke-width="14"/><path d="M74 397L147 372L211 389L273 305L330 326L405 234L481 205" stroke="#1e514a" stroke-width="4"/><circle cx="273" cy="305" r="7" fill="#d8653f"/><circle cx="481" cy="205" r="7" fill="#1e514a"/><path d="M88 110V146M70 128H106M446 419V455M428 437H464" stroke="#1e514a" stroke-width="2"/><path d="M36 36H60M36 36V60M524 524H500M524 524V500" stroke="#1e514a"/><text x="57" y="506" fill="#1e514a" font-family="monospace" font-size="10" letter-spacing="2">OBSERVE. MODEL. BUILD.</text></svg>
+        <span class="art-note">Somewhere between<br>analysis &amp; imagination.</span>
+      </div>
+      <div class="hero-bottom"><span>Economics × Machine learning × Product</span><span>Scroll to explore <span aria-hidden="true">↘</span></span></div>
+    </section>
+    <section class="work-section" id="work" aria-labelledby="work-title"><div class="wrap">
+      <div class="section-heading"><div><p class="eyebrow">01 / Selected work</p><h2 id="work-title">From questions<br>to <em>working ideas.</em></h2></div><p>A few things I’ve been building.<br>Recent experiments, practical tools,<br>and research that started with “why?”</p></div>
+      <div class="filters" role="group" aria-label="Filter projects" hidden><button type="button" class="active" data-filter="all" aria-pressed="true">All work <span>6</span></button><button type="button" data-filter="product" aria-pressed="false">Products &amp; tools</button><button type="button" data-filter="research" aria-pressed="false">Finance &amp; research</button></div>
+      <div class="project-grid">
+        <article class="project featured" data-category="product"><div class="project-visual reroute-art" aria-hidden="true"><span class="visual-label">A LITTLE SPACE BEFORE THE SCROLL</span><div class="route-line"></div><div class="route-node first">The urge</div><div class="route-node second">A question</div><div class="route-node third">A new direction ↗</div><span class="visual-footer">reroute<span>↱</span></span></div><div class="project-body"><div class="project-meta"><span>01 / Behavioral product</span><span>Working prototype</span></div><h3>Reroute</h3><p>A pause between an impulse and the next scroll. A local-first app that asks one question, offers one alternative, and learns from feedback using Bayesian priors.</p><div class="project-bottom"><ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>Bayesian modeling</li><li>PWA</li></ul><a class="project-link" href="https://github.com/Geekyflawedexpert/reroute" target="_blank" rel="noopener noreferrer" aria-label="View Reroute source on GitHub">View project ↗</a></div></div></article>
+        <article class="project featured" data-category="product"><div class="project-visual outreach-art" aria-hidden="true"><span class="visual-label">LESS SEARCHING. MORE DIRECTION.</span><div class="pipeline"><span>01 <b>Discover</b></span><i>↓</i><span>02 <b>Match</b></span><i>↓</i><span>03 <b>Review</b></span></div><span class="visual-footer">The opportunity map <span>✳</span></span></div><div class="project-body"><div class="project-meta"><span>02 / Workflow tooling</span><span>In development</span></div><h3>Startup Outreach</h3><p>A Python pipeline for a more deliberate startup job search. Imports company data, deduplicates domains, generates research links, and matches roles to résumé tracks. Email drafting is planned.</p><div class="project-bottom"><ul class="tags" aria-label="Technologies"><li>Python</li><li>CSV pipelines</li><li>Role matching</li></ul><a class="project-link" href="https://github.com/Geekyflawedexpert/Startup-Outreach" target="_blank" rel="noopener noreferrer" aria-label="View Startup Outreach source on GitHub">View project ↗</a></div></div></article>
+        <article class="project compact" data-category="product"><div class="project-meta"><span>03 / Applied AI</span><span class="project-symbol" aria-hidden="true">✉</span></div><h3>Research Outreach</h3><p>A research collaboration outreach tool with Gemini-powered personalization, SMTP integration, résumé attachments, and a FastAPI backend.</p><div class="project-bottom"><ul class="tags"><li>Python</li><li>Gemini</li><li>FastAPI</li></ul><a class="project-link" href="https://github.com/Geekyflawedexpert/Cold_mailing" target="_blank" rel="noopener noreferrer">View source ↗</a></div></article>
+        <article class="project compact" data-category="research"><div class="project-meta"><span>04 / Financial economics</span><span class="project-symbol" aria-hidden="true">↗</span></div><h3>Credit risk &amp; U.S. banks</h3><p>Research into how CDS spread changes relate to bank equity and bond pricing, using fixed-effects panel regressions and robustness checks.</p><div class="project-bottom"><ul class="tags"><li>Econometrics</li><li>Panel data</li></ul><span class="project-note">Research study</span></div></article>
+        <article class="project compact" data-category="research"><div class="project-meta"><span>05 / Quantitative finance</span><span class="project-symbol" aria-hidden="true">∫</span></div><h3>Option pricing, three ways</h3><p>Exploring option valuation through Black–Scholes, binomial trees, and Monte Carlo simulation. Built as part of FinSearch.</p><div class="project-bottom"><ul class="tags"><li>Python</li><li>Simulation</li></ul><span class="project-note">FinSearch project</span></div></article>
+        <article class="project compact" data-category="research"><div class="project-meta"><span>06 / Decision science</span><span class="project-symbol" aria-hidden="true">⇄</span></div><h3>Decisions over time</h3><p>Optimal control of Markov decision processes through linear programming: choosing actions to optimize long-term rewards and costs.</p><div class="project-bottom"><ul class="tags"><li>Optimization</li><li>MDPs</li></ul><span class="project-note">Academic project</span></div></article>
+      </div><p class="work-footnote">More experiments live on <a href="https://github.com/Geekyflawedexpert" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+    </div></section>
+    <section class="about-section wrap" id="about" aria-labelledby="about-title"><div class="about-photo"><img src="images/image.png" alt="Portrait of Abhav Singh" width="512" height="512" loading="lazy"><span class="photo-caption">Abhav Singh / Mumbai, India</span><span class="photo-star" aria-hidden="true">✳</span></div><div class="about-copy"><p class="eyebrow">02 / A little context</p><h2 id="about-title">Curiosity is<br>the <em>common thread.</em></h2><p>I’m studying Economics at IIT Bombay (2023–27), alongside a minor in Data Science &amp; Artificial Intelligence at C-MInDS.</p><p>My work brings together financial economics, predictive modeling, and software. I’m interested in the whole journey: understanding a problem, finding a useful signal, and turning it into something people can use.</p><div class="education-note"><span class="eyebrow">Beyond the classroom</span><p>Co-incubated ClimateVision with a ₹3 lakh pre-incubation grant from the Desai Sethi School of Entrepreneurship.</p></div></div></section>
+    <section class="experience-section wrap" id="experience" aria-labelledby="experience-title"><div class="section-heading"><div><p class="eyebrow">03 / Experience</p><h2 id="experience-title">Learning by <em>doing.</em></h2></div><a class="text-link" href="resume.pdf" download>Full résumé ↗</a></div>
+      <div class="experience-list"><article class="experience-row"><p class="experience-date">Started Jul 2025</p><div><h3>Bank of Baroda</h3><span>Business Finance Intern</span></div><p>Analyzed bank margins, fee income, and financial metrics to support revenue strategy and management dashboards.</p></article><article class="experience-row"><p class="experience-date">Jun – Aug 2025</p><div><h3>BNP Paribas Mutual Fund</h3><span>Predictive Modeling Intern</span></div><p>Modeled investor reinvestment behavior with Random Forests, feature engineering, and backtesting on three years of monthly data.</p></article><article class="experience-row"><p class="experience-date">Jun – Jul 2025</p><div><h3>BITS Pilani, Hyderabad</h3><span>Research Intern · Credit Risk Pricing</span></div><p>Studied CDS spreads and U.S. bank pricing with fixed-effects panel regressions under Prof. Swati Alok.</p></article><article class="experience-row"><p class="experience-date">Dec 2024 – Jan 2025</p><div><h3>Mirae Asset Management</h3><span>Software Development · Web Parsing</span></div><p>Built financial news parsing and credit-relevance scoring to support debt-risk research across 300+ companies.</p></article></div>
+    </section>
+    <section class="toolkit wrap" id="skills" aria-labelledby="skills-title"><div><p class="eyebrow">04 / Toolkit</p><h2 id="skills-title">Tools for<br><em>the question at hand.</em></h2></div><div class="toolkit-groups"><div><h3>Build &amp; analyze</h3><p>Python / C++ / SQL / JavaScript / Git</p></div><div><h3>Model &amp; learn</h3><p>scikit-learn / PyTorch / TensorFlow / Statistical modeling</p></div><div><h3>Explore &amp; explain</h3><p>Econometrics / Financial analysis / Optimization / Data visualization</p></div></div></section>
+    <section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="wrap"><p class="eyebrow">05 / What’s next?</p><div class="contact-main"><h2 id="contact-title">Good work starts<br>with a <em>conversation.</em></h2><a class="contact-arrow" href="mailto:abhav.singh@iitb.ac.in" aria-label="Email Abhav Singh">↗</a></div><div class="contact-bottom"><a class="email-link" href="mailto:abhav.singh@iitb.ac.in">abhav.singh@iitb.ac.in</a><div><a href="https://github.com/Geekyflawedexpert" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/abhav-singh1705" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="resume.pdf" download>Résumé ↓</a></div></div></div></section>
+  </main><footer class="site-footer wrap"><span>© <span id="year">2026</span> Abhav Singh</span><span>Always a work in progress.</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
