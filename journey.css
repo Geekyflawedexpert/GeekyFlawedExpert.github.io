@@ -1,0 +1,70 @@
+.fallback {display:none}
+.route,.skill-board {display:grid;align-items:center;gap:5%;grid-template-columns:60% 35%}
+.terrain {position:relative;border:4px solid #111c27;outline:1px solid #518678;box-shadow:-9px 9px #203a40}
+.terrain svg {display:block;width:100%}
+.route button,.skill-board button,.kit-list summary {font:13px 'Courier New',monospace;color:var(--ink);border:1px solid #56727a;background:#101827;cursor:pointer;min-height:42px}
+.terrain button {position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;align-content:center;gap:5px;border:none;background:transparent;padding:0;font:bold clamp(10px,1vw,14px) monospace;text-shadow:0 2px #102531,1px 0 #102531,-1px 0 #102531;white-space:nowrap}
+.terrain button::before {content:attr(data-stop);display:grid;place-items:center;width:38px;height:32px;color:#102531;background:#dce9da;text-shadow:none;box-shadow:0 4px #437368,0 0 0 3px #102531}
+.terrain button[aria-pressed=true]::before {background:#ffdf7d;box-shadow:0 4px #b97b46,0 0 0 3px #102531,0 0 0 7px #ffdf7d50}
+.terrain button[aria-pressed=true]::after {content:'▼';position:absolute;bottom:100%;color:#ffe281;font-size:17px}
+.terrain button:hover::before,.map-controls button:hover {background:#86e4b6;color:#102531}
+.log {margin-top:12%;border-left:2px solid #f2d881;padding-left:24px}
+.map-caption,.skill-info small,.map-controls span {font:12px monospace;color:#f2d881;letter-spacing:1px}
+.job-info h3,.skill-info h3 {font:clamp(32px,3.3vw,48px)/1 VT323,monospace;letter-spacing:0;margin:12px 0}
+.job-info span {color:#86e4b6;font:13px/1.5 monospace}
+.job-info>p:last-child,#skills .skill-info p {font-size:15px;color:#bdced0;margin:16px 0;line-height:1.7}
+.map-controls {display:flex;align-items:center;gap:16px}
+.map-controls button {width:44px;font-size:20px}
+#skills {display:block}
+#skills h2 {font-size:clamp(40px,5vw,60px)}
+.skill-board {grid-template-columns:32% 63%;margin:25px 0 32px}
+.skill-info {grid-area:1 / 1;padding:24px;background:#162435;border-top:3px solid var(--selected);box-shadow:6px 6px #233841}
+.skill-info small,.skill-info button {color:var(--selected)}
+.skill-info button {padding:10px;border-color:var(--selected)}
+.skill-info button:hover {color:#101827;background:var(--selected)}
+.nodes {position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:6%;padding:34px 0 0}
+.nodes::before {content:'';position:absolute;top:33px;left:14.67%;right:14.67%;border-top:2px solid #659096}
+.nodes::after {content:'◆';position:absolute;left:50%;top:34px;transform:translate(-50%,-50%);color:#ffe281;font-size:24px;background:#101827;padding:0 8px}
+.branch {align-self:start;position:relative;display:flex;flex-direction:column;align-items:center;gap:32px;padding:55px 0 0}
+.branch:first-child {padding-top:95px}
+.branch:last-child {padding-top:24px}
+.branch::before {content:'';position:absolute;inset:0 50% auto auto;height:calc(100% - 25px);border-left:2px dashed var(--branch);opacity:.65}
+.branch strong {position:relative;background:#101827;padding:4px 8px;font:24px VT323,monospace;color:var(--branch)}
+.branch button {position:relative;width:92%;border-color:var(--branch);box-shadow:4px 4px #26384b;transition:background .15s}
+.branch button:nth-child(odd) {left:8%}
+.branch button:nth-child(even) {left:-5%}
+.branch button:hover,.branch button[aria-pressed=true] {background:var(--branch);color:#101827}
+.branch button[aria-pressed=true] {font-weight:bold;box-shadow:4px 4px #527679,0 0 18px #86e4b624}
+.kit-list summary {width:fit-content;padding:10px 16px;color:#86e4b6}
+.kit-list .toolkit-groups {margin-top:24px}
+@media(max-width:950px){
+ .route,.skill-board {grid-template-columns:1fr;gap:28px}
+ .log {margin:0 0 0 8%}
+ .skill-info {grid-area:auto;margin-right:8%}
+ .nodes {max-width:700px;width:96%;justify-self:center}
+}
+@media(max-width:700px){
+ .site-header nav {gap:12px}
+ .site-header nav a:nth-child(3){display:inline}
+ .site-header nav .nav-contact span {display:none}
+ .terrain button::before {width:30px;height:24px}
+ .terrain button[aria-pressed=true]::after {font-size:12px}
+ .terrain button {font-size:10px}
+ .log {padding-left:14px;margin-left:4%}
+ .nodes {gap:2%;padding-top:20px}
+ .nodes::before {top:19px;left:16%;right:16%}
+ .nodes::after {top:20px;font-size:16px}
+ .branch {gap:17px;padding-top:36px}
+ .branch:first-child {padding-top:56px}
+ .branch strong {font-size:18px;padding:4px 1px}
+ .nodes .branch button {width:100%;left:0;font-size:clamp(10px,2.65vw,13px);padding:2px;letter-spacing:-.4px}
+ .skill-info {padding:16px;margin-right:3%}
+ .skill-board {margin-top:12px}
+}
+@media(max-width:415px){
+ .site-header {flex-wrap:wrap;height:auto;padding:8px 0 15px}
+ .site-header nav {width:100%;justify-content:space-between;gap:4px}
+ .nodes {width:100%}
+ .nodes .branch button {font-size:10px;letter-spacing:-.7px}
+}
+@media print {.fallback,.kit-list .toolkit-groups{display:block}.route,.skill-board{display:none}}
